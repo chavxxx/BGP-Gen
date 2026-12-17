@@ -15,6 +15,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Verify Windows icon exists
+        shell: pwsh
+        run: |
+          Write-Host "Checking Tauri icon files..."
+          Get-ChildItem src-tauri/icons
+          if (!(Test-Path "src-tauri/icons/icon.ico")) {
+            throw "ERROR: Windows icon is missing from GitHub checkout!"
+          }
+          Write-Host "Windows icon found."
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
