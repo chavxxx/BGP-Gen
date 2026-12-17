@@ -1,0 +1,14 @@
+/Users/chavxxx/Downloads/bgp-rules-generator/src-tauri/target/release/build/serde/8cf1273c895ef282/out/serde-8cf1273c895ef282.d: /Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /Users/chavxxx/Downloads/bgp-rules-generator/src-tauri/target/release/build/serde/d123269bc0a17531/out/private.rs
+
+/Users/chavxxx/Downloads/bgp-rules-generator/src-tauri/target/release/build/serde/8cf1273c895ef282/out/libserde-8cf1273c895ef282.rlib: /Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /Users/chavxxx/Downloads/bgp-rules-generator/src-tauri/target/release/build/serde/d123269bc0a17531/out/private.rs
+
+/Users/chavxxx/Downloads/bgp-rules-generator/src-tauri/target/release/build/serde/8cf1273c895ef282/out/libserde-8cf1273c895ef282.rmeta: /Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /Users/chavxxx/Downloads/bgp-rules-generator/src-tauri/target/release/build/serde/d123269bc0a17531/out/private.rs
+
+/Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs:
+/Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs:
+/Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs:
+/Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs:
+/Users/chavxxx/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs:
+/Users/chavxxx/Downloads/bgp-rules-generator/src-tauri/target/release/build/serde/d123269bc0a17531/out/private.rs:
+
+# env-dep:OUT_DIR=/Users/chavxxx/Downloads/bgp-rules-generator/src-tauri/target/release/build/serde/d123269bc0a17531/out

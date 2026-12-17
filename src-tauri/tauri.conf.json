@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "BGP Rules Generator",
+  "version": "1.0.0",
+  "identifier": "net.wispnetworks.bgp-rules-generator",
+  "build": {
+    "frontendDist": "../desktop-dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "BGP Rules Generator",
+        "width": 1440,
+        "height": 950,
+        "minWidth": 900,
+        "minHeight": 650,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' asset: http://asset.localhost; img-src 'self' asset: http://asset.localhost data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis",
+      "msi",
+      "dmg",
+      "app"
+    ],
+    "category": "Utility",
+    "shortDescription": "Offline BGP policy generator",
+    "longDescription": "Offline BGP policy and traffic engineering configuration generator for MikroTik RouterOS v7 and Juniper JunOS."
+  }
+}

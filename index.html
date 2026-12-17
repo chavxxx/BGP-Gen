@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Offline BGP policy and traffic engineering configuration generator for MikroTik RouterOS v7 and Juniper JunOS.">
+  <title>BGP Rules Generator</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">BGP</div><div><strong>BGP Rules Generator</strong><small>Policy &amp; Traffic Engineering Workbench</small></div></div>
+  <div class="top-actions"><span id="offline-status" class="status">Checking connection…</span><button id="install-btn" class="secondary hidden">Install app</button></div>
+</header>
+<main class="shell">
+  <section class="intro">
+    <div><p class="eyebrow">OFFLINE NETWORK ENGINEERING TOOL</p><h1>Build BGP policies with confidence.</h1><p class="muted">Create per-peer import/export policies, traffic engineering rules, and router CLI output. All data stays in this browser unless you export it.</p></div>
+    <div class="notice"><strong>Important:</strong> Generated configurations are templates. Validate syntax against your exact RouterOS/JunOS release and test in a lab before production deployment.</div>
+  </section>
+  <nav class="tabs" aria-label="Application sections">
+    <button class="tab active" data-view="builder">Peer builder</button>
+    <button class="tab" data-view="policies">Policy library</button>
+    <button class="tab" data-view="output">Generated CLI</button>
+    <button class="tab" data-view="help">Validation &amp; help</button>
+  </nav>
+
+  <section id="view-builder" class="view">
+    <div class="toolbar">
+      <div><h2>Peer configuration</h2><p class="muted">Create multiple upstreams or iBGP peers in one project.</p></div>
+      <div class="toolbar-actions"><button id="new-peer" class="secondary">＋ Add peer</button><button id="delete-peer" class="danger ghost">Delete peer</button></div>
+    </div>
+    <div class="peer-layout">
+      <aside class="panel peer-list"><h3>Peers</h3><div id="peer-list"></div><div class="divider"></div><label class="field"><span>Project name</span><input id="project-name" value="ISP BGP Configuration"></label><div class="button-stack"><button id="save-project" class="secondary">Save project</button><button id="export-json" class="secondary">Export project JSON</button><label class="file-button secondary">Import project JSON<input id="import-json" type="file" accept=".json,application/json"></label></div></aside>
+      <div class="panel editor">
+        <div class="editor-head"><div><span class="eyebrow">ACTIVE PEER</span><h3 id="peer-title">TRANSIT-1</h3></div><span id="peer-kind" class="pill">eBGP · IPv4</span></div>
+        <div class="form-grid">
+          <label class="field"><span>Platform</span><select data-field="platform"><option value="mikrotik">MikroTik RouterOS v7</option><option value="juniper">Juniper JunOS</option></select></label>
+          <label class="field"><span>Address family</span><select data-field="family"><option value="ipv4">IPv4 unicast</option><option value="ipv6">IPv6 unicast</option></select></label>
+          <label class="field"><span>Session type</span><select data-field="sessionType"><option value="ebgp">eBGP</option><option value="ibgp">iBGP</option></select></label>
+          <label class="field"><span>Peer name</span><input data-field="name" maxlength="40"></label>
+          <label class="field"><span>Local ASN</span><input data-field="localAs" inputmode="numeric"></label>
+          <label class="field"><span>Remote ASN</span><input data-field="remoteAs" inputmode="numeric"></label>
+          <label class="field"><span>Local address</span><input data-field="localAddress" placeholder="192.0.2.1"></label>
+          <label class="field"><span>Neighbor address</span><input data-field="neighborAddress" placeholder="192.0.2.2"></label>
+          <label class="field"><span>Router ID (IPv4)</span><input data-field="routerId" placeholder="192.0.2.1"></label>
+          <label class="field"><span>Peer description</span><input data-field="description"></label>
+        </div>
+        <div class="section-title"><h3>Import policy</h3><p class="muted">Routes received from this peer.</p></div>
+        <label class="field"><span>Accepted prefixes (one CIDR per line)</span><textarea data-field="importPrefixes" rows="4" spellcheck="false"></textarea></label>
+        <div class="form-grid three">
+          <label class="field"><span>Default action</span><select data-field="importDefault"><option value="reject">Reject</option><option value="accept">Accept</option></select></label>
+          <label class="field"><span>Local preference</span><input data-field="localPreference" type="number" min="0" max="4294967295"></label>
+          <label class="field"><span>Weight (MikroTik)</span><input data-field="weight" type="number" min="0" max="65535"></label>
+          <label class="field"><span>Set MED on import</span><input data-field="importMed" type="number" min="0" placeholder="Optional"></label>
+          <label class="field"><span>Add standard community</span><input data-field="importCommunity" placeholder="65001:100"></label>
+          <label class="field"><span>AS-path policy</span><select data-field="asPathPolicy"><option value="none">No additional check</option><option value="reject-own">Reject paths containing our ASN</option><option value="reject-private">Reject private ASNs (manual review)</option></select></label>
+        </div>
+        <div class="section-title"><h3>Export policy</h3><p class="muted">Routes advertised to this peer.</p></div>
+        <label class="field"><span>Advertised prefixes (one CIDR per line)</span><textarea data-field="exportPrefixes" rows="4" spellcheck="false"></textarea></label>
+        <div class="form-grid three">
+          <label class="field"><span>Default action</span><select data-field="exportDefault"><option value="reject">Reject</option><option value="accept">Accept</option></select></label>
+          <label class="field"><span>AS-path prepend count</span><select data-field="prependCount"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          <label class="field"><span>Set MED on export</span><input data-field="exportMed" type="number" min="0" placeholder="Optional"></label>
+          <label class="field"><span>Outbound community</span><input data-field="exportCommunity" placeholder="65001:200"></label>
+          <label class="field"><span>Community operation</span><select data-field="communityMode"><option value="add">Add</option><option value="replace">Replace</option></select></label>
+          <label class="field"><span>Remove private ASNs</span><select data-field="removePrivateAs"><option value="no">No</option><option value="yes">Yes</option></select></label>
+        </div>
+        <div class="section-title"><h3>Traffic engineering &amp; session controls</h3><p class="muted">Controls that affect path selection and session behavior.</p></div>
+        <div class="form-grid three">
+          <label class="field"><span>Role</span><select data-field="role"><option value="primary">Primary</option><option value="secondary">Secondary</option><option value="backup">Backup</option><option value="custom">Custom</option></select></label>
+          <label class="field"><span>Link capacity (Mbps)</span><input data-field="bandwidthMbps" type="number" min="1" placeholder="e.g. 10000"></label>
+          <label class="field"><span>Keepalive (seconds)</span><input data-field="keepalive" type="number" min="1"></label>
+          <label class="field"><span>Hold time (seconds)</span><input data-field="holdTime" type="number" min="3"></label>
+          <label class="field"><span>Connect retry (seconds)</span><input data-field="connectRetry" type="number" min="1"></label>
+          <label class="field"><span>Maximum accepted prefixes</span><input data-field="maxPrefixes" type="number" min="1" placeholder="Optional"></label>
+          <label class="field"><span>Maximum-prefix action</span><select data-field="maxPrefixAction"><option value="warning">Warning / log</option><option value="shutdown">Shutdown session</option></select></label>
+          <label class="field"><span>BFD</span><select data-field="bfd"><option value="no">Disabled</option><option value="yes">Enabled</option></select></label>
+          <label class="field"><span>BFD interval (ms)</span><input data-field="bfdInterval" type="number" min="50"></label>
+          <label class="field"><span>BFD multiplier</span><input data-field="bfdMultiplier" type="number" min="1"></label>
+          <label class="field"><span>eBGP multihop</span><select data-field="multihop"><option value="no">Disabled</option><option value="yes">Enabled</option></select></label>
+          <label class="field"><span>Next-hop-self (iBGP)</span><select data-field="nextHopSelf"><option value="no">Disabled</option><option value="yes">Enabled</option></select></label>
+          <label class="field"><span>Graceful restart</span><select data-field="gracefulRestart"><option value="no">Disabled</option><option value="yes">Enabled</option></select></label>
+          <label class="field"><span>Send standard communities</span><select data-field="sendCommunities"><option value="yes">Yes</option><option value="no">No</option></select></label>
+          <label class="field"><span>RPKI policy intent</span><select data-field="rpki"><option value="none">Not configured</option><option value="reject-invalid">Reject RPKI invalid</option><option value="valid-only">Accept valid only</option><option value="external">Use existing external policy</option></select></label>
+        </div>
+        <label class="field"><span>Operator notes / peer-specific requirements</span><textarea data-field="notes" rows="2"></textarea></label>
+        <div class="inline-actions"><button id="generate-peer" class="primary">Generate this peer</button><button id="validate-peer" class="secondary">Validate peer</button></div>
+        <div id="validation-summary" class="validation-summary" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-policies" class="view hidden">
+    <div class="toolbar"><div><h2>Policy library &amp; traffic engineering</h2><p class="muted">Reusable design guidance and policy behavior.</p></div></div>
+    <div class="cards">
+      <article class="panel"><h3>Outbound path selection</h3><p>Local preference is evaluated inside your AS. Set a higher value on routes learned from the preferred upstream. Example: primary 300, secondary 200, backup 100.</p><span class="tag">LOCAL-PREFERENCE</span></article>
+      <article class="panel"><h3>Inbound traffic influence</h3><p>AS-path prepending and provider-defined communities can influence remote networks. They are not guarantees: remote local preference and provider policy can override them.</p><span class="tag">AS-PATH / COMMUNITY</span></article>
+      <article class="panel"><h3>MED</h3><p>MED can influence entry-point selection by a neighboring AS, subject to its comparison policy and whether it compares MED across different neighboring ASNs.</p><span class="tag">MULTI-EXIT-DISC</span></article>
+      <article class="panel"><h3>Bandwidth-aware steering</h3><p>Unequal-cost traffic distribution requires compatible link-bandwidth signaling, multipath support and implementation-specific behavior. A configured capacity number alone does not steer traffic.</p><span class="tag">LINK-BANDWIDTH EC</span></article>
+      <article class="panel"><h3>RPKI origin validation</h3><p>Requires a functioning validator/cache, router integration, and explicit policy terms for valid, invalid and not-found states. This app records policy intent but does not configure your validator.</p><span class="tag">ROV</span></article>
+      <article class="panel"><h3>Blackhole communities</h3><p>Only advertise authorized more-specific routes and the agreed blackhole community to providers that support it. Confirm prefix-length and customer authorization requirements.</p><span class="tag">RTBH</span></article>
+    </div>
+    <div class="notice"><strong>Important:</strong> This version generates per-peer policies. It does not automatically infer provider-specific community meanings or create an inter-provider route-server policy. Obtain community catalogs and traffic-engineering rules from each upstream.</div>
+  </section>
+
+  <section id="view-output" class="view hidden">
+    <div class="toolbar"><div><h2>Generated CLI</h2><p class="muted">Output is generated from the current project peers.</p></div><div class="toolbar-actions"><button id="regenerate-all" class="primary">Generate all peers</button></div></div>
+    <div class="output-actions"><button id="copy-output" class="secondary">Copy CLI</button><button id="download-output" class="secondary">Download .rsc / .set</button><button id="download-report" class="secondary">Download validation report</button></div>
+    <div id="output-status" class="muted">No output generated yet.</div>
+    <pre id="cli-output" class="code-output">Generate all peers to see the configuration.</pre>
+  </section>
+
+  <section id="view-help" class="view hidden">
+    <div class="toolbar"><div><h2>Validation &amp; deployment guidance</h2><p class="muted">A safety-oriented workflow for production networks.</p></div></div>
+    <div class="panel">
+      <h3>Pre-deployment checklist</h3>
+      <ol class="checklist">
+        <li>Confirm local/remote ASN, neighbor IP, local address, address family and routing-instance/VRF context.</li>
+        <li>Confirm every advertised prefix is originated or otherwise present in the routing table.</li>
+        <li>Confirm import and export policies end with the intended default action.</li>
+        <li>Check provider community documentation, accepted prepend limits and blackhole rules.</li>
+        <li>Confirm RPKI validator reachability and policy treatment for valid, invalid and not-found.</li>
+        <li>Confirm BFD timers and multihop compatibility with the peer.</li>
+        <li>Review max-prefix behavior, route-refresh capability and graceful-restart policy.</li>
+        <li>Apply in a maintenance window, verify received/advertised routes, and retain rollback configuration.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3>What validation does</h3>
+      <p>Local validation checks common input errors, address-family mismatches, ASN ranges, CIDR notation, timer relationships, communities and dangerous broad export policies. It does not emulate the router parser or prove that a route will be accepted by the peer.</p>
+      <h3>Platform caveats</h3>
+      <p><strong>RouterOS v7:</strong> filter syntax and BGP connection properties vary by RouterOS release. Review generated commands against the exact installed release. The app emits review markers instead of inventing unsupported syntax for features that need additional infrastructure.</p>
+      <p><strong>JunOS:</strong> generated output uses set-style configuration. Prefix lists and policy statements are created with app-specific names. Check existing names, policy ordering, family configuration and JunOS platform support before committing.</p>
+      <p><strong>Link bandwidth:</strong> no universal command can safely enable weighted ECMP across arbitrary peers. The upstream and receiving router must support the agreed extended-community encoding and multipath behavior.</p>
+    </div>
+  </section>
+</main>
+<footer><span>BGP Rules Generator · Offline PWA</span><span>Local-first · No router changes are made by this app</span></footer>
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>

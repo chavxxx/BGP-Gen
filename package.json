@@ -1,0 +1,15 @@
+{
+  "name": "bgp-rules-generator",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/prepare-desktop.mjs",
+    "tauri": "tauri",
+    "desktop:dev": "npm run build && tauri dev",
+    "desktop:build": "npm run build && tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.5.0"
+  }
+}
