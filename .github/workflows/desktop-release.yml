@@ -10,20 +10,53 @@ permissions:
   contents: write
 
 jobs:
+
   build-windows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Verify Windows icon exists
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Generate Windows icon automatically
         shell: pwsh
         run: |
-          Write-Host "Checking Tauri icon files..."
-          Get-ChildItem src-tauri/icons
+          @'
+          from pathlib import Path
+          import struct
+
+          source = Path("icons/icon-192.png")
+          target = Path("src-tauri/icons/icon.ico")
+
+          if not source.exists():
+              raise SystemExit(f"Missing source image: {source}")
+
+          png = source.read_bytes()
+          width, height = struct.unpack(">II", png[16:24])
+
+          if width > 256 or height > 256:
+              raise SystemExit("ICO source image must be 256x256 or smaller")
+
+          target.parent.mkdir(parents=True, exist_ok=True)
+
+          header = struct.pack("<HHH", 0, 1, 1)
+          entry = struct.pack(
+              "<BBBBHHII",
+              0 if width == 256 else width,
+              0 if height == 256 else height,
+              0, 0, 1, 32, len(png), 22
+          )
+
+          target.write_bytes(header + entry + png)
+
+          print(f"Generated {target}: {width}x{height}")
+          '@ | python -
+
           if (!(Test-Path "src-tauri/icons/icon.ico")) {
-            throw "ERROR: Windows icon is missing from GitHub checkout!"
+            throw "Failed to generate Windows icon"
           }
-          Write-Host "Windows icon found."
 
       - uses: actions/setup-node@v4
         with:
@@ -39,8 +72,12 @@ jobs:
         run: |
           npm run build
           npx tauri build --no-bundle
+
           New-Item -ItemType Directory -Force -Path dist
-          Copy-Item "src-tauri/target/release/bgp-rules-generator.exe" "dist/BGP-Rules-Generator-Portable.exe"
+
+          Copy-Item `
+            "src-tauri/target/release/bgp-rules-generator.exe" `
+            "dist/BGP-Rules-Generator-Portable.exe"
 
       - name: Upload portable executable
         uses: actions/upload-artifact@v4
